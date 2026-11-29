@@ -939,7 +939,7 @@ main .eyebrow{ color:var(--wine); }
 .manifiesto .wrap p{
   margin:0 0 1.5em; max-width:34em; color:var(--ink);
   font-size:clamp(16px,1.5vw,21px); line-height:1.78; letter-spacing:.01em;
-  text-align:justify; text-align-last:left; hyphens:manual; text-wrap:pretty;
+  text-align:left; word-spacing:normal; hyphens:manual; text-wrap:pretty;
 }
 .manifiesto .manifiesto-cierre{
   margin:0; color:var(--wine); text-align:left;

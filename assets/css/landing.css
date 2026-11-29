@@ -933,3 +933,18 @@ main .eyebrow{ color:var(--wine); }
 }
 .carta[open] .sobre-izq, .carta[open] .sobre-der{ opacity:0; }
 .carta[open] .sobre-base{ clip-path:polygon(0 100%, 50% 25%, 100% 100%); background:#f6ede1; }
+
+/* ---------- Manifiesto: texto grande, mucho aire (formato editorial) ---------- */
+.manifiesto{ padding-block:clamp(72px,13vw,168px) clamp(56px,10vw,128px); }
+.manifiesto .wrap p{
+  margin:0 0 .85em; max-width:25em; color:var(--ink);
+  font-size:clamp(30px,3.7vw,46px); line-height:1.36; letter-spacing:.005em; text-wrap:pretty;
+}
+.manifiesto .manifiesto-cierre{
+  margin:1.1em 0 0; color:var(--wine);
+  font-family:'Cormorant Garamond', Georgia, serif; font-style:italic;
+  font-size:clamp(38px,4.8vw,60px); line-height:1.12; letter-spacing:0;
+}
+@media (min-width:900px){
+  .manifiesto .wrap p{ max-width:24em; text-align:justify; text-align-last:left; hyphens:auto; }
+}

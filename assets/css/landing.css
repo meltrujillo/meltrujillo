@@ -1025,3 +1025,8 @@ main .coll-card .coll-desc{ font-size:16px !important; }
 @media (min-width:900px){
   main .step-cta{ font-size:13px !important; letter-spacing:.12em; }
 }
+
+/* Título de colecciones en una sola línea en computador */
+@media (min-width:900px){
+  .colecciones-head h2{ max-width:none !important; white-space:nowrap; }
+}

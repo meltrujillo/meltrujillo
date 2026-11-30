@@ -965,6 +965,6 @@ main :is(p,li):not(.eyebrow):not(.microcopy):not(.band-title):not(.coll-deck-hin
 .marquee-item p{ font-size:var(--fs-texto) !important; }
 .manifiesto .wrap p.manifiesto-cierre{ font-size:var(--fs-subtitulo) !important; }
 
-/* Tarjetas de "Cómo funciona": beige claro y cálido */
-.step-link{ background:#F8F0E4; border-color:#E9DCC8; border-top-color:var(--wine); }
-.step-link:hover, .step-link:focus-visible{ background:#FCF7EF; }
+/* Tarjetas de "Cómo funciona": blancas */
+.step-link{ background:#fff; border-top-color:var(--wine); }
+.step-link:hover, .step-link:focus-visible{ background:#fff; }

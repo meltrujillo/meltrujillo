@@ -2,9 +2,9 @@
   "_ayuda": "Edita este archivo y corre: python3 tools/build_portafolio.py. publicada=false deja la galería con noindex (no aparece en Google). Las fotos son la parte de la URL de Cloudinary que sigue a /upload/ (versión/archivo). formato: \"grande\" ocupa todo el ancho del mosaico; \"normal\" comparte fila con otra.",
   "bodas": [
     {
-      "slug": "boda-uno",
-      "nombres": "Nombre | Nombre",
-      "lugar": "Ciudad",
+      "slug": "juan-y-maria",
+      "nombres": "Juan & María",
+      "lugar": "Villa de Leyva",
       "publicada": false,
       "portada": "v1789771084/Mel_Trujillo_-_Photography-418.jpg",
       "portada_posicion": "center",
@@ -20,9 +20,9 @@
       "formato": "grande"
     },
     {
-      "slug": "boda-dos",
-      "nombres": "Nombre | Nombre",
-      "lugar": "Ciudad",
+      "slug": "manuel-y-natalia",
+      "nombres": "Manuel & Natalia",
+      "lugar": "El Rosal",
       "publicada": false,
       "portada": "v1789770879/Mel_Trujillo_-_Photography-202.jpg",
       "portada_posicion": "center",
@@ -38,9 +38,9 @@
       "formato": "normal"
     },
     {
-      "slug": "boda-tres",
-      "nombres": "Nombre | Nombre",
-      "lugar": "Ciudad",
+      "slug": "esteban-y-sara",
+      "nombres": "Esteban & Sara",
+      "lugar": "Subachoque",
       "publicada": false,
       "portada": "v1789771048/Mel_Trujillo_-_Photography-365.jpg",
       "portada_posicion": "center",
@@ -56,9 +56,9 @@
       "formato": "normal"
     },
     {
-      "slug": "boda-cuatro",
-      "nombres": "Nombre | Nombre",
-      "lugar": "Ciudad",
+      "slug": "jhon-y-viviana",
+      "nombres": "Jhon & Viviana",
+      "lugar": "Sopó",
       "publicada": false,
       "portada": "v1789771126/Mel_Trujillo_-_Photography-475.jpg",
       "portada_posicion": "center",
@@ -74,9 +74,9 @@
       "formato": "normal"
     },
     {
-      "slug": "boda-cinco",
-      "nombres": "Nombre | Nombre",
-      "lugar": "Ciudad",
+      "slug": "camilo-y-sara",
+      "nombres": "Camilo & Sara",
+      "lugar": "Subachoque",
       "publicada": false,
       "portada": "v1789770910/Mel_Trujillo_-_Photography-228.jpg",
       "portada_posicion": "center",
@@ -92,9 +92,9 @@
       "formato": "normal"
     },
     {
-      "slug": "boda-seis",
-      "nombres": "Nombre | Nombre",
-      "lugar": "Ciudad",
+      "slug": "juan-y-daniela",
+      "nombres": "Juan & Daniela",
+      "lugar": "Subachoque",
       "publicada": false,
       "formato": "grande",
       "portada": "v1789771105/Mel_Trujillo_-_Photography-439.jpg",

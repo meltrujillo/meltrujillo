@@ -980,3 +980,19 @@ main .coll-card .coll-desc{ font-size:16px !important; }
 
 /* Frases de cierre en color vino */
 .about p.signature-line, .signature-line{ color:var(--wine) !important; }
+
+/* ===== Computador: solo 3 tamaños de letra en el contenido (título, subtítulo, texto) ===== */
+@media (min-width:900px){
+  :root{ --fs-titulo:34px; --fs-subtitulo:24px; --fs-texto:21px; }
+  h1, .hero .hero-content h1, .hero-content h1, .tagline, .hero .hero-content .tagline,
+  main h2, main .steps-title, .carta-titulo{ font-size:var(--fs-titulo) !important; }
+  main .num, main .boda-nombres, main h3, .coll-name, .colecciones-desde, .colecciones-desde span,
+  blockquote.pull, .signature-line, .manifiesto .wrap p.manifiesto-cierre{ font-size:var(--fs-subtitulo) !important; }
+  main .eyebrow, .hero .eyebrow, .hero .hero-content .eyebrow, main .btn, main .step-cta, main .coll-cta, main .microcopy, main .band-title,
+  main .signature, main .boda-lugar, main summary, main .coll-card .coll-desc, main .coll-list li,
+  main .colecciones-foot, main .pregunta p{ font-size:var(--fs-texto) !important; }
+  main .eyebrow, .hero .eyebrow{ letter-spacing:.12em; }
+  /* tarjetas de colecciones: 2 x 2 para que el texto de 21 px respire */
+  .coll-deck{ gap:26px; max-width:1060px; margin-inline:auto; }
+  .coll-card{ flex:0 0 calc(50% - 13px); }
+}

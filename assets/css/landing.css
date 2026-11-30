@@ -933,3 +933,103 @@ main .eyebrow{ color:var(--wine); }
 }
 .carta[open] .sobre-izq, .carta[open] .sobre-der{ opacity:0; }
 .carta[open] .sobre-base{ clip-path:polygon(0 100%, 50% 25%, 100% 100%); background:#f6ede1; }
+
+/* ---------- Manifiesto: letra pequeña, justificada y con mucho interlineado (formato editorial) ---------- */
+.manifiesto{ padding-block:clamp(16px,3vw,44px) clamp(20px,3.5vw,48px); }
+.manifiesto .wrap p{
+  margin:0 0 .8em; max-width:none; color:var(--ink);
+  font-size:clamp(16px,1.5vw,21px); line-height:1.78; letter-spacing:.01em;
+  text-align:justify; text-align-last:left; text-justify:inter-word; word-spacing:normal; hyphens:none; -webkit-hyphens:none; text-wrap:wrap;
+}
+.manifiesto .manifiesto-cierre{
+  margin:0; color:var(--wine); text-align:left;
+  font-family:'Cormorant Garamond', Georgia, serif; font-style:italic;
+  font-size:clamp(19px,1.9vw,26px); line-height:1.5; letter-spacing:0;
+}
+@media (min-width:900px){
+  .manifiesto .wrap p:not(.manifiesto-cierre){ text-align:justify; text-align-last:left; }
+}
+
+/* ===== Escala tipográfica: 3 tamaños (título, subtítulo, texto) =====
+   Texto = mismo tamaño del párrafo "Todo lo que han vivido como pareja..." */
+:root{
+  --fs-titulo:clamp(26px,5.5vw,34px);
+  --fs-subtitulo:clamp(19px,1.7vw,24px);
+  --fs-texto:clamp(16px,1.5vw,21px);
+}
+main h2:not(.steps-title), main h2 .h2-script{ font-size:var(--fs-titulo) !important; }
+main h2 .h2-script{ font-size:1em !important; }
+main h3, .coll-name, .colecciones-desde, .colecciones-desde span, blockquote.pull, .signature-line{ font-size:var(--fs-subtitulo) !important; }
+main h3{ letter-spacing:.04em; }
+main :is(p,li):not(.eyebrow):not(.microcopy):not(.band-title):not(.coll-deck-hint):not(.colecciones-desde):not(.signature-line):not(.manifiesto-cierre):not(.porque):not(.porque-resp):not(.coll-desc):not(.coll-list *),
+.marquee-item p{ font-size:var(--fs-texto) !important; }
+.manifiesto .wrap p.manifiesto-cierre{ font-size:var(--fs-subtitulo) !important; }
+
+/* Tarjetas de "Cómo funciona": blancas */
+.step-link{ background:#fff; border-color:#fff; border-top-color:var(--wine); box-shadow:0 10px 26px rgba(157,0,9,0.16); }
+.step-link:hover, .step-link:focus-visible{ background:#fff; box-shadow:0 18px 38px rgba(157,0,9,0.24); }
+
+/* Detalle de lo que incluye cada colección */
+.coll-card{ aspect-ratio:auto; }
+.coll-card-inner{ padding-bottom:24px; }
+.coll-desc{ margin-bottom:14px; }
+.coll-list{ list-style:none; margin:0 0 20px; padding:0; display:grid; gap:7px; }
+main .coll-list li{ position:relative; padding-left:16px; font-size:14.5px !important; line-height:1.45; color:var(--ink-soft); }
+.coll-list li::before{ content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--wine); opacity:.7; }
+main .coll-card .coll-desc{ font-size:16px !important; }
+
+/* Frases de cierre en color vino */
+.about p.signature-line, .signature-line{ color:var(--wine) !important; }
+
+/* ===== Computador: solo 3 tamaños de letra en el contenido (título, subtítulo, texto) ===== */
+@media (min-width:900px){
+  :root{ --fs-titulo:34px; --fs-subtitulo:24px; --fs-texto:21px; }
+  h1, .hero .hero-content h1, .hero-content h1, .tagline, .hero .hero-content .tagline,
+  main h2, main .steps-title, .carta-titulo{ font-size:var(--fs-titulo) !important; }
+  main .num, main .boda-nombres, main h3, .coll-name, .colecciones-desde, .colecciones-desde span,
+  blockquote.pull, .signature-line, .manifiesto .wrap p.manifiesto-cierre{ font-size:var(--fs-subtitulo) !important; }
+  main .eyebrow, .hero .eyebrow, .hero .hero-content .eyebrow, main .btn, main .step-cta, main .coll-cta, main .microcopy, main .band-title,
+  main .signature, main .boda-lugar, main summary, main .coll-card .coll-desc, main .coll-list li,
+  main .colecciones-foot, main .pregunta p{ font-size:var(--fs-texto) !important; }
+  main .eyebrow, .hero .eyebrow{ letter-spacing:.12em; }
+  /* tarjetas de colecciones: 2 x 2 para que el texto de 21 px respire */
+  .coll-deck{ gap:26px; max-width:1060px; margin-inline:auto; }
+  .coll-card{ flex:0 0 calc(50% - 13px); }
+}
+
+/* ===== Preguntas frecuentes: tarjeta blanca, igual que Cómo funciona y Colecciones ===== */
+.faq{ background:#fff; padding-block:56px 64px; }
+.faq-card{
+  max-width:720px; margin-inline:auto; padding:28px 24px 12px;
+  background:#fff; border:1px solid #fff; border-top:3px solid var(--wine);
+  box-shadow:0 10px 26px rgba(157,0,9,0.16);
+}
+.faq-titulo{ margin:0 0 14px; text-align:center; text-transform:none; color:var(--ink); }
+@media (min-width:700px){ .faq-card{ padding:36px 44px 20px; } }
+
+/* Texto del manifiesto centrado, solo en computador */
+@media (min-width:900px){
+  .manifiesto .wrap p, .manifiesto .wrap p:not(.manifiesto-cierre){ text-align:center !important; text-align-last:center !important; text-wrap:balance; }
+}
+
+/* Colecciones en computador: una fila con las cuatro tarjetas, una seguida de la otra */
+@media (min-width:900px){
+  .coll-deck{ flex-wrap:nowrap; justify-content:center; gap:20px; max-width:none; padding:20px 0 30px; }
+  .coll-card{ flex:0 1 250px !important; min-width:0; }
+  main .coll-card .coll-desc{ font-size:16px !important; }
+  main .coll-list li{ font-size:14.5px !important; }
+  main .coll-card .coll-cta{ font-size:13.5px !important; }
+}
+
+/* Cómo funciona en computador: los enlaces de cada paso vuelven a ser pequeños */
+@media (min-width:900px){
+  main .step-cta{ font-size:13px !important; letter-spacing:.12em; }
+}
+
+/* Título de colecciones en una sola línea en computador */
+@media (min-width:900px){
+  .colecciones-head h2{ max-width:none !important; white-space:nowrap; }
+}
+
+/* Cómo trabajamos: cada fragmento es su propio párrafo, también en computador */
+@media (min-width:768px){ .proyecto-frag{ display:block !important; margin:0 0 16px !important; } }

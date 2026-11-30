@@ -149,8 +149,25 @@
     };
     var prev = document.querySelector('.hero-arrow.prev');
     var nxt = document.querySelector('.hero-arrow.next');
-    if(prev) prev.addEventListener('click', function(){ go(-1); });
-    if(nxt) nxt.addEventListener('click', function(){ go(1); });
+    // Celular: las fotos pasan solas cada 3 segundos (se pausa si la persona toca o desliza, si el hero no se ve o si pidió menos movimiento)
+    var auto, inView = true, touching = false;
+    var schedule = function(){
+      clearTimeout(auto);
+      if(reduce || !mobileMQ.matches) return;
+      auto = setTimeout(function(){
+        if(!document.hidden && inView && !touching && !busy) go(1);
+        schedule();
+      }, 3000);
+    };
+    if(prev) prev.addEventListener('click', function(){ go(-1); schedule(); });
+    if(nxt) nxt.addEventListener('click', function(){ go(1); schedule(); });
+    slides.addEventListener('touchstart', function(){ touching = true; clearTimeout(auto); }, { passive:true });
+    slides.addEventListener('touchend', function(){ touching = false; schedule(); }, { passive:true });
+    slides.addEventListener('touchcancel', function(){ touching = false; schedule(); }, { passive:true });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ inView = es[0].isIntersecting; }, { threshold:0.3 }).observe(slides);
+    }
+    schedule();
   }
 })();
 

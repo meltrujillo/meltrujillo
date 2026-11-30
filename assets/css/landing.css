@@ -1030,3 +1030,6 @@ main .coll-card .coll-desc{ font-size:16px !important; }
 @media (min-width:900px){
   .colecciones-head h2{ max-width:none !important; white-space:nowrap; }
 }
+
+/* Cómo trabajamos: cada fragmento es su propio párrafo, también en computador */
+@media (min-width:768px){ .proyecto-frag{ display:block !important; margin:0 0 16px !important; } }

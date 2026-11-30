@@ -1011,3 +1011,12 @@ main .coll-card .coll-desc{ font-size:16px !important; }
 @media (min-width:900px){
   .manifiesto .wrap p, .manifiesto .wrap p:not(.manifiesto-cierre){ text-align:center !important; text-align-last:center !important; text-wrap:balance; }
 }
+
+/* Colecciones en computador: una fila con las cuatro tarjetas, una seguida de la otra */
+@media (min-width:900px){
+  .coll-deck{ flex-wrap:nowrap; justify-content:center; gap:20px; max-width:none; padding:20px 0 30px; }
+  .coll-card{ flex:0 1 250px !important; min-width:0; }
+  main .coll-card .coll-desc{ font-size:16px !important; }
+  main .coll-list li{ font-size:14.5px !important; }
+  main .coll-card .coll-cta{ font-size:13.5px !important; }
+}

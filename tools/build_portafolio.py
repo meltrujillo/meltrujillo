@@ -108,10 +108,6 @@ def pagina(i, b):
   <section class="gl-grid" aria-label="Fotos de {nombres}">
 {fotos}
   </section>
-  <nav class="gl-otras" aria-label="Otras bodas">
-    <a href="/portafolio/{ant['slug']}/" rel="prev"><span>Boda anterior</span>{e(ant['nombres'])}</a>
-    <a href="/portafolio/{sig['slug']}/" rel="next"><span>Siguiente boda</span>{e(sig['nombres'])}</a>
-  </nav>
   <section class="article-cta">
     <h2>¿Quieren una galería así?</h2>
     <p>Agenden una videollamada y cuéntenme su historia. Mientras más los conozco, mejor.</p>

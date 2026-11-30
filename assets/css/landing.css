@@ -1006,3 +1006,8 @@ main .coll-card .coll-desc{ font-size:16px !important; }
 }
 .faq-titulo{ margin:0 0 14px; text-align:center; text-transform:none; color:var(--ink); }
 @media (min-width:700px){ .faq-card{ padding:36px 44px 20px; } }
+
+/* Texto del manifiesto centrado, solo en computador */
+@media (min-width:900px){
+  .manifiesto .wrap p, .manifiesto .wrap p:not(.manifiesto-cierre){ text-align:center !important; text-align-last:center !important; text-wrap:balance; }
+}

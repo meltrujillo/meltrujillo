@@ -977,3 +977,6 @@ main :is(p,li):not(.eyebrow):not(.microcopy):not(.band-title):not(.coll-deck-hin
 main .coll-list li{ position:relative; padding-left:16px; font-size:14.5px !important; line-height:1.45; color:var(--ink-soft); }
 .coll-list li::before{ content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--wine); opacity:.7; }
 main .coll-card .coll-desc{ font-size:16px !important; }
+
+/* Frases de cierre en color vino */
+.about p.signature-line, .signature-line{ color:var(--wine) !important; }

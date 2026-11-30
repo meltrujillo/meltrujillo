@@ -961,10 +961,19 @@ main h2:not(.steps-title), main h2 .h2-script{ font-size:var(--fs-titulo) !impor
 main h2 .h2-script{ font-size:1em !important; }
 main h3, .coll-name, .colecciones-desde, .colecciones-desde span, blockquote.pull, .signature-line{ font-size:var(--fs-subtitulo) !important; }
 main h3{ letter-spacing:.04em; }
-main :is(p,li):not(.eyebrow):not(.microcopy):not(.band-title):not(.coll-deck-hint):not(.colecciones-desde):not(.signature-line):not(.manifiesto-cierre):not(.porque):not(.porque-resp),
+main :is(p,li):not(.eyebrow):not(.microcopy):not(.band-title):not(.coll-deck-hint):not(.colecciones-desde):not(.signature-line):not(.manifiesto-cierre):not(.porque):not(.porque-resp):not(.coll-desc):not(.coll-list *),
 .marquee-item p{ font-size:var(--fs-texto) !important; }
 .manifiesto .wrap p.manifiesto-cierre{ font-size:var(--fs-subtitulo) !important; }
 
 /* Tarjetas de "Cómo funciona": blancas */
 .step-link{ background:#fff; border-color:#fff; border-top-color:var(--wine); box-shadow:0 10px 26px rgba(157,0,9,0.16); }
 .step-link:hover, .step-link:focus-visible{ background:#fff; box-shadow:0 18px 38px rgba(157,0,9,0.24); }
+
+/* Detalle de lo que incluye cada colección */
+.coll-card{ aspect-ratio:auto; }
+.coll-card-inner{ padding-bottom:24px; }
+.coll-desc{ margin-bottom:14px; }
+.coll-list{ list-style:none; margin:0 0 20px; padding:0; display:grid; gap:7px; }
+main .coll-list li{ position:relative; padding-left:16px; font-size:14.5px !important; line-height:1.45; color:var(--ink-soft); }
+.coll-list li::before{ content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--wine); opacity:.7; }
+main .coll-card .coll-desc{ font-size:16px !important; }

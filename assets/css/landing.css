@@ -964,3 +964,7 @@ main h3{ letter-spacing:.04em; }
 main :is(p,li):not(.eyebrow):not(.microcopy):not(.band-title):not(.coll-deck-hint):not(.colecciones-desde):not(.signature-line):not(.manifiesto-cierre):not(.porque):not(.porque-resp),
 .marquee-item p{ font-size:var(--fs-texto) !important; }
 .manifiesto .wrap p.manifiesto-cierre{ font-size:var(--fs-subtitulo) !important; }
+
+/* Tarjetas de "Cómo funciona": beige claro y cálido */
+.step-link{ background:#F8F0E4; border-color:#E9DCC8; border-top-color:var(--wine); }
+.step-link:hover, .step-link:focus-visible{ background:#FCF7EF; }

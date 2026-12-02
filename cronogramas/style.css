@@ -531,6 +531,3 @@ footer.closing{min-height:560px;justify-content:center}
 @media print{footer.closing .cl-bg{display:none}}
 footer.closing .cl-bg .sharp{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
 footer.closing .cl-bg .sharp{inset:auto;top:0;left:50%;transform:translateX(-50%);width:auto;height:100%;max-width:100%;object-fit:cover}
-
-/* v25 portada con foto 450: en escritorio la pareja queda arriba del texto */
-@media (min-width:621px){.hero-img{object-position:50% 100%;transform:scale(1.5);transform-origin:35% 17%}}

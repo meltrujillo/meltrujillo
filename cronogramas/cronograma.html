@@ -84,14 +84,14 @@
   var BANDS = {
     prep:['v1796052424/Mel_Trujillo_-_Photography-74.jpg','Mientras todo se prepara','antes del sí'],
     cer:['v1796174716/Mel_Trujillo_-_Photography-202.jpg','El momento del sí','la ceremonia'],
-    fot:['v1789771048/Mel_Trujillo_-_Photography-365.jpg','Solo ustedes dos','la sesión de pareja'],
-    rec:['v1789771103/Mel_Trujillo_-_Photography-432.jpg','A brindar y a bailar','la fiesta'],
+    fot:['v1789770404/Mel_Trujillo_-_Photography-505.jpg','Solo ustedes dos','la sesión de pareja'],
+    rec:['v1796053315/Mel_Trujillo_-_Photography-489.jpg','A brindar y a bailar','la fiesta'],
     log:['v1789771084/Mel_Trujillo_-_Photography-418.jpg','Que todo fluya','la logística'],
     imp:['v1796052130/6.jpg','Lo que no puede faltar','lo que más importa'],
     con:['v1789770946/Mel_Trujillo_-_Photography-249.jpg','Quienes hacen posible el día','el equipo'],
     fin:['v1789771228/Mel_Trujillo_-_Photography-121.jpg','Lo invisible, visible','para cerrar']
   };
-  var CROP={fot:['c_crop,fl_relative,w_1.0,h_0.62,x_0,y_0.32/c_fill,',null]};
+  var CROP={fot:['c_crop,fl_relative,w_1.0,h_0.48,x_0,y_0.52/c_fill,','c_crop,fl_relative,w_1.0,h_0.50,x_0,y_0.48/c_fill,']};
   function band(k,t,ld){
     var b=BANDS[k]; if(!b) return '';
     var u=function(w,hh){var pre='c_fill,g_auto,';if(CROP[k]){var cc=(w<1000)?CROP[k][0]:CROP[k][1];if(cc)pre=cc;}return 'https://res.cloudinary.com/yqfqih5o/image/upload/'+pre+'w_'+w+',h_'+hh+',q_auto,f_auto/'+b[0];};

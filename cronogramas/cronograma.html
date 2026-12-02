@@ -32,12 +32,12 @@
   var ROLES = ['Wedding planner','Lugar / venue','Maquillista','DJ / banda'];
   var ROLE_REQ = 4;
   var REQ = {
-    imp:['v1796053310/Mel_Trujillo_-_Photography-450.jpg','per_0_nombre','imp_poses'],
+    imp:['v1796052130/6.jpg','per_0_nombre','imp_poses'],
     log:['v1789771084/Mel_Trujillo_-_Photography-418.jpg','log_novio'],
     con:['v1789770946/Mel_Trujillo_-_Photography-249.jpg','con_1_nombre','con_2_nombre','con_3_nombre']
   };
-  var HERO = 'https://res.cloudinary.com/yqfqih5o/image/upload/w_1600,q_auto,f_auto/v1794439655/Mel_Trujillo_-_Photography-199.jpg';
-  var HERO_M = 'https://res.cloudinary.com/yqfqih5o/image/upload/w_1500,q_auto,f_auto/v1794439655/Mel_Trujillo_-_Photography-199.jpg';
+  var HERO = 'https://res.cloudinary.com/yqfqih5o/image/upload/w_1600,q_auto,f_auto/v1796053310/Mel_Trujillo_-_Photography-450.jpg';
+  var HERO_M = 'https://res.cloudinary.com/yqfqih5o/image/upload/w_1500,q_auto,f_auto/v1796053310/Mel_Trujillo_-_Photography-450.jpg';
   var NOTE_PH = 'escribe aquí tus observaciones si aplica', PH = 'pendiente de rellenar';
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -82,16 +82,16 @@
   }
 
   var BANDS = {
-    prep:['v1796052130/6.jpg','Mientras todo se prepara','antes del sí'],
-    cer:['v1796052424/Mel_Trujillo_-_Photography-74.jpg','El momento del sí','la ceremonia'],
-    fot:['v1796053285/Mel_Trujillo_-_Photography-34.jpg','Solo ustedes dos','la sesión de pareja'],
+    prep:['v1796052424/Mel_Trujillo_-_Photography-74.jpg','Mientras todo se prepara','antes del sí'],
+    cer:['v1796053285/Mel_Trujillo_-_Photography-34.jpg','El momento del sí','la ceremonia'],
+    fot:['v1789771048/Mel_Trujillo_-_Photography-365.jpg','Solo ustedes dos','la sesión de pareja'],
     rec:['v1789771103/Mel_Trujillo_-_Photography-432.jpg','A brindar y a bailar','la fiesta'],
     log:['v1789771084/Mel_Trujillo_-_Photography-418.jpg','Que todo fluya','la logística'],
-    imp:['v1796053310/Mel_Trujillo_-_Photography-450.jpg','Lo que no puede faltar','lo que más importa'],
+    imp:['v1796052130/6.jpg','Lo que no puede faltar','lo que más importa'],
     con:['v1789770946/Mel_Trujillo_-_Photography-249.jpg','Quienes hacen posible el día','el equipo'],
     fin:['v1789771228/Mel_Trujillo_-_Photography-121.jpg','Lo invisible, visible','para cerrar']
   };
-  var CROP={imp:['c_crop,fl_relative,w_1.0,h_0.62,x_0,y_0.34/c_fill,','c_crop,fl_relative,w_1.0,h_0.70,x_0,y_0.30/c_fill,']};
+  var CROP={fot:['c_crop,fl_relative,w_1.0,h_0.62,x_0,y_0.32/c_fill,',null]};
   function band(k,t,ld){
     var b=BANDS[k]; if(!b) return '';
     var u=function(w,hh){var pre='c_fill,g_auto,';if(CROP[k]){var cc=(w<1000)?CROP[k][0]:CROP[k][1];if(cc)pre=cc;}return 'https://res.cloudinary.com/yqfqih5o/image/upload/'+pre+'w_'+w+',h_'+hh+',q_auto,f_auto/'+b[0];};

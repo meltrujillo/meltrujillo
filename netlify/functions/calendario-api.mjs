@@ -215,6 +215,16 @@ export default async (req) => {
     if (parts[0] === "piezas") {
       // GET /piezas?mes=2026-12
       if (parts.length === 1 && req.method === "GET") {
+        // GET /piezas?todas=1 -> todos los meses con piezas (para el resumen semanal y el seguimiento)
+        if (url.searchParams.get("todas") === "1") {
+          const { blobs } = await store.list({ prefix: "m/" });
+          const meses = {};
+          await Promise.all(blobs.map(async (b) => {
+            const doc = await store.get(b.key, { type: "json", consistency: "strong" });
+            if (doc && Array.isArray(doc.piezas)) meses[b.key.slice(2)] = doc.piezas;
+          }));
+          return json({ meses });
+        }
         const mes = url.searchParams.get("mes") || "";
         if (!MES_RE.test(mes)) return json({ error: "mes" }, 400);
         return json({ mes, piezas: await leerMes(store, mes) });

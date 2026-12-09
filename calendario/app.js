@@ -83,6 +83,8 @@
     hitos: true,
     vista: window.innerWidth < 700 ? "agenda" : "mes",
     edit: null,
+    tab: "cal",
+    expand: {},
   };
 
   const pasa = (p) =>
@@ -111,8 +113,15 @@
     const res = await Promise.all(ms.map((m) => api("piezas?mes=" + m).then((r) => [m, r.piezas])));
     const nuevo = {};
     for (const [m, p] of res) nuevo[m] = p;
+    S.meses = { ...S.meses, ...nuevo };
+  }
+  async function cargarTodo() {
+    const r = await api("piezas?todas=1");
+    const nuevo = { ...r.meses };
+    for (const m of [addMes(S.mes, -1), S.mes, addMes(S.mes, 1)]) if (!nuevo[m]) nuevo[m] = [];
     S.meses = nuevo;
   }
+  const cargarSegunTab = () => (S.tab === "cal" ? cargarMeses() : cargarTodo());
 
   function itemsDia(fecha) {
     const pubs = (S.meses[mesDe(fecha)] || []).filter((p) => p.fecha === fecha && pasa(p)).sort(porHora);
@@ -136,8 +145,9 @@
       '<div class="wrap">' +
       '<header class="top"><div class="eyebrow">Mel Trujillo Weddings</div><h1>Calendario de contenido</h1><div class="lema">Lo invisible, visible</div>' +
       '<span class="rolbadge">' + (MODO === "admin" ? "Panel de Mel" : "Acceso de edición") + "</span></header>" +
-      '<div id="admin"></div><div id="tools"></div><div id="cal"></div></div>' +
+      '<div id="admin"></div><div id="tabs"></div><div id="tools"></div><div id="cal"></div></div>' +
       '<div id="modal"></div><div id="confirm"></div>';
+    renderTabs();
     renderTools();
     if (MODO === "admin") cargarAdmin();
     root.addEventListener("click", clickRoot);
@@ -170,6 +180,24 @@
 
   /* ============ calendario ============ */
   function renderCal() {
+    if (S.tab === "resumen") return ($("#cal").innerHTML = resumenHtml());
+    if (S.tab === "seguimiento") return ($("#cal").innerHTML = seguimientoHtml());
+    renderCalendario();
+  }
+  function renderTabs() {
+    const t = [["cal", "Calendario"], ["resumen", "Resumen semanal"], ["seguimiento", "Seguimiento"]];
+    $("#tabs").innerHTML = '<div class="tabbar">' + t.map((x) => '<button class="tabbtn' + (S.tab === x[0] ? " active" : "") + '" data-tab="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
+    $("#tools").hidden = S.tab !== "cal";
+  }
+  async function cambiarTab(tab) {
+    S.tab = tab;
+    renderTabs();
+    renderCal();
+    try { await cargarSegunTab(); renderCal(); } catch (e) { errorRed(e); }
+    if (tab !== "cal") { const w = document.querySelector(".wk.actual"); if (w) w.scrollIntoView({ block: "start" }); }
+  }
+
+  function renderCalendario() {
     const mes = S.mes;
     const delMes = (S.meses[mes] || []).filter(pasa);
     const total = delMes.length;
@@ -202,6 +230,7 @@
 
     h += '<div class="legend">';
     ["problema", "mentalidad", "producto", "solucion"].forEach((k) => { h += '<span><i class="sw" style="background:' + PILARES[k].bg + ";border-color:" + PILARES[k].ink + '"></i>' + esc(PILARES[k].n) + " · " + PILARES[k].meta + "%</span>"; });
+    h += '<span><i class="sw" style="background:var(--p-guionar);border-color:var(--p-guionar-ink)"></i>Por guionar</span>';
     HITOS.forEach((t) => { h += '<span style="color:' + t.ink + '"><i class="sw dash"></i>' + t.txt + "</span>"; });
     h += "</div>";
 
@@ -212,7 +241,13 @@
     $("#cal").innerHTML = h;
   }
 
+  // Una pieza sin título real ("Por guionar") se ve gris: aún no tiene idea ni guion. Su pilar se ve al abrirla.
+  function porGuionar(p) {
+    const t = (p.titulo || "").trim();
+    return !t || /^por guionar$/i.test(t);
+  }
   function estiloPilar(p) {
+    if (porGuionar(p)) return "--bg-c:var(--p-guionar);--ink-c:var(--p-guionar-ink)";
     const k = PILARES[p.pilar] ? p.pilar : "";
     return "--bg-c:" + PILARES[k].bg + ";--ink-c:" + PILARES[k].ink;
   }
@@ -250,7 +285,7 @@
       '<div class="l1"><span>' + esc(PERFILES[p.perfil]) + " · " + esc(FORMATOS[p.formato]) + (p.hora ? " · " + esc(p.hora) : "") + "</span>" + (p.camara ? "<span>☕ a cámara</span>" : "") + "</div>" +
       '<div class="tt">' + esc(p.titulo || "Sin título") + "</div>" +
       '<div class="l3"><span class="tag est" style="--ec:' + e.c + '"><i></i>' + e.n + "</span>" +
-      (p.pilar ? '<span class="tag">' + esc(PILARES[p.pilar].n) + "</span>" : "") +
+      (p.pilar && !porGuionar(p) ? '<span class="tag">' + esc(PILARES[p.pilar].n) + "</span>" : "") +
       (p.responsable ? '<span class="tag">' + esc(p.responsable) + "</span>" : "") +
       '<button class="btn small quick" data-act="avanzar" data-id="' + p.id + '">' + sig + "</button></div></div>";
   }
@@ -273,10 +308,116 @@
     return h + "</div>";
   }
 
+  /* ============ resumen semanal y seguimiento ============ */
+  const lunesDe = (f) => { const d = parseFecha(f); d.setDate(d.getDate() - (isoDow(d) - 1)); return fechaStr(d); };
+  function rangoSemana(lun) {
+    const a = parseFecha(lun), b = parseFecha(sumarDias(lun, 6));
+    const mn = (d) => MESES[d.getMonth()].slice(0, 3) + ".";
+    return a.getMonth() === b.getMonth() ? a.getDate() + "–" + b.getDate() + " " + mn(a) : a.getDate() + " " + mn(a) + " – " + b.getDate() + " " + mn(b);
+  }
+  function semanas() {
+    const todas = [];
+    Object.keys(S.meses).forEach((m) => todas.push(...S.meses[m]));
+    todas.sort((a, b) => a.fecha.localeCompare(b.fecha) || porHora(a, b));
+    const map = new Map();
+    todas.forEach((p) => { const k = lunesDe(p.fecha); if (!map.has(k)) map.set(k, []); map.get(k).push(p); });
+    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([lun, piezas]) => ({ lun, piezas }));
+  }
+  // Grabado / editado / publicado salen del estado de la pieza (así hay una sola fuente de verdad).
+  const flagsDe = (p) => ({ grabado: p.estado !== "pendiente", editado: p.estado === "lista" || p.estado === "publicada", publicado: p.estado === "publicada" });
+  const estadoDeFlags = (f) => (f.publicado ? "publicada" : f.editado ? "lista" : f.grabado ? "en_edicion" : "pendiente");
+  const pillHtml = (n, txt, cls) => '<span class="pill' + (cls ? " " + cls : "") + '"><b>' + n + "</b> " + txt + "</span>";
+  function conteo(piezas) {
+    const c = { guion: 0, por: 0, gr: 0, ed: 0, pu: 0 };
+    piezas.forEach((p) => { porGuionar(p) ? c.por++ : c.guion++; const f = flagsDe(p); if (f.grabado) c.gr++; if (f.editado) c.ed++; if (f.publicado) c.pu++; });
+    return c;
+  }
+  const progresoHtml = (c) => '<div class="progpills">' + pillHtml(c.guion, "guionadas") + pillHtml(c.por, "por guionar") + pillHtml(c.gr, "grabadas", c.gr ? "done" : "") + pillHtml(c.ed, "editadas", c.ed ? "done" : "") + pillHtml(c.pu, "publicadas", c.pu ? "live" : "") + "</div>";
+  function medidor(label, n, total, color) {
+    const pc = total ? Math.round((100 * n) / total) : 0;
+    return '<div class="meterrow"><div class="meterhead"><span>' + label + "</span><span><b>" + n + "</b> de " + total + " · " + pc + '%</span></div><div class="meterbar"><div style="width:' + pc + "%;background:" + color + '"></div></div></div>';
+  }
+  const tituloPieza = (p) => (porGuionar(p) ? "Por guionar" : p.titulo);
+
+  function grupoChips(lun, titulo, entradas) {
+    const kExp = lun + "|" + titulo;
+    const abierto = S.expand[kExp];
+    let h = '<div class="wgroup"><div class="wgrouplabel">' + titulo + '</div><div class="wchiprow">';
+    entradas.forEach((en) => {
+      const on = abierto === en.key;
+      h += '<button class="wchip' + (on ? " active" : "") + '" data-wchip="' + esc(kExp) + '" data-key="' + esc(en.key) + '"' + (en.bg ? ' style="--chipbg:' + en.bg + ";--chipink:" + en.ink + '"' : "") + ">" + (en.bg ? '<i class="wdot" style="background:' + en.ink + '"></i>' : "") + "<b>" + en.piezas.length + "</b> " + esc(en.label) + "</button>";
+    });
+    h += "</div>";
+    const sel = entradas.find((en) => en.key === abierto);
+    if (sel) {
+      h += '<div class="wexpand">' + sel.piezas.map((p) => {
+        const d = parseFecha(p.fecha);
+        return '<button class="wepiece" data-pieza="' + p.id + '"><span class="wedate">' + d.getDate() + " " + DIAS[isoDow(d) - 1] + '</span><span class="wettl">' + esc(tituloPieza(p)) + "</span></button>";
+      }).join("") + "</div>";
+    }
+    return h + "</div>";
+  }
+
+  function resumenHtml() {
+    const sem = semanas();
+    const h0 = lunesDe(hoy());
+    if (!sem.length) return '<p class="hint" style="text-align:center">Todavía no hay piezas en el calendario.</p>';
+    let h = '<p class="hint" style="text-align:center">Cuántas piezas de cada formato y pilar hay por semana, y en qué va cada una: guionadas, grabadas, editadas y publicadas.</p><div class="wklist">';
+    sem.forEach((w) => {
+      const fm = {}, pl = {};
+      w.piezas.forEach((p) => { (fm[p.formato] = fm[p.formato] || []).push(p); (pl[p.pilar] = pl[p.pilar] || []).push(p); });
+      const actual = w.lun === h0;
+      h += '<div class="card wk' + (actual ? " actual" : "") + '"><h3>Semana del ' + rangoSemana(w.lun) + (actual ? ' <span class="esta">esta semana</span>' : "") + '</h3><div class="wmeta">' + w.piezas.length + " pieza" + (w.piezas.length === 1 ? "" : "s") + " programada" + (w.piezas.length === 1 ? "" : "s") + "</div>";
+      h += grupoChips(w.lun, "Formato", Object.keys(FORMATOS).filter((k) => fm[k]).map((k) => ({ key: "f-" + k, label: FORMATOS[k], piezas: fm[k] })));
+      h += grupoChips(w.lun, "Pilar", Object.keys(PILARES).filter((k) => pl[k]).map((k) => ({ key: "p-" + k, label: PILARES[k].n, bg: PILARES[k].bg, ink: PILARES[k].ink, piezas: pl[k] })));
+      h += progresoHtml(conteo(w.piezas)) + "</div>";
+    });
+    return h + "</div>";
+  }
+
+  function seguimientoHtml() {
+    const sem = semanas();
+    const h0 = lunesDe(hoy());
+    if (!sem.length) return '<p class="hint" style="text-align:center">Todavía no hay piezas en el calendario.</p>';
+    const todas = [].concat(...sem.map((w) => w.piezas));
+    const c = conteo(todas);
+    let h = '<p class="hint" style="text-align:center">Marca cada pieza a medida que la grabas, la editas y la publicas. Se guarda solo y todos ven el mismo avance.</p><div class="wklist">';
+    h += '<div class="card wk resumen"><h3>Resumen general</h3><div class="wmeta">' + todas.length + " piezas en todo el calendario</div>" + progresoHtml(c) +
+      medidor("Grabadas", c.gr, todas.length, "var(--h-grabar-ink)") + medidor("Editadas", c.ed, todas.length, "var(--e-lista)") + medidor("Publicadas", c.pu, todas.length, "var(--wine)") + "</div>";
+    sem.forEach((w) => {
+      const actual = w.lun === h0;
+      h += '<div class="card wk' + (actual ? " actual" : "") + '"><h3>Semana del ' + rangoSemana(w.lun) + (actual ? ' <span class="esta">esta semana</span>' : "") + '</h3><div class="wmeta">' + w.piezas.length + " pieza" + (w.piezas.length === 1 ? "" : "s") + " esta semana</div>" + progresoHtml(conteo(w.piezas)) + '<div class="trackrows">';
+      w.piezas.forEach((p) => {
+        const d = parseFecha(p.fecha), f = flagsDe(p), e = ESTADOS[p.estado];
+        const chk = (k, label) => '<label class="tcheck"><input type="checkbox" data-chk="' + k + '" data-id="' + p.id + '"' + (f[k] ? " checked" : "") + "> " + label + "</label>";
+        h += '<div class="trackrow"><div class="tdate"><span class="tdow">' + DIAS[isoDow(d) - 1] + "</span><span>" + d.getDate() + " " + MESES[d.getMonth()].slice(0, 3) + ".</span></div>" +
+          '<i class="tdot" style="background:' + (porGuionar(p) ? "var(--p-guionar-ink)" : PILARES[p.pilar] ? PILARES[p.pilar].ink : "var(--p-none-ink)") + '"></i>' +
+          '<button class="tmain" data-pieza="' + p.id + '"><span class="tfmt">' + esc(PERFIL_CORTO[p.perfil] + " · " + FORMATOS[p.formato] + (p.pilar && !porGuionar(p) ? " · " + PILARES[p.pilar].n : "")) + '</span><span class="tttl">' + esc(tituloPieza(p)) + '</span><span class="tchips"><span class="tag est" style="--ec:' + e.c + '"><i></i>' + e.n + "</span>" + (p.camara ? '<span class="tag">☕ a cámara</span>' : "") + "</span></button>" +
+          '<div class="tchecks">' + chk("grabado", "Grabado") + chk("editado", "Editado") + chk("publicado", "Publicado") + "</div></div>";
+      });
+      h += "</div></div>";
+    });
+    return h + "</div>";
+  }
+
+  function cambiarCheck(id, k, valor) {
+    const f = buscar(id);
+    if (!f) return;
+    const fl = flagsDe(f.p);
+    fl[k] = valor;
+    if (valor) { if (k === "publicado") fl.editado = fl.grabado = true; if (k === "editado") fl.grabado = true; }
+    else { if (k === "grabado") fl.editado = fl.publicado = false; if (k === "editado") fl.publicado = false; }
+    guardarDirecto(id, { estado: estadoDeFlags(fl) });
+  }
+
   /* ============ clics ============ */
   function clickRoot(e) {
     const t = e.target;
     if (t.closest(".overlay")) return; // las ventanas tienen sus propios controles
+    const tab = t.closest("[data-tab]");
+    if (tab) return cambiarTab(tab.dataset.tab);
+    const wc = t.closest("[data-wchip]");
+    if (wc) { const k = wc.dataset.wchip; S.expand[k] = S.expand[k] === wc.dataset.key ? null : wc.dataset.key; return renderCal(); }
     const nav = t.closest("[data-nav]");
     if (nav) return navegar(nav.dataset.nav);
     const vista = t.closest("[data-vista]");
@@ -296,7 +437,8 @@
   }
   function changeRoot(e) {
     const t = e.target;
-    if (t.dataset.filtro) { S.filtros[t.dataset.filtro] = t.value; renderCal(); }
+    if (t.dataset.chk) cambiarCheck(t.dataset.id, t.dataset.chk, t.checked);
+    else if (t.dataset.filtro) { S.filtros[t.dataset.filtro] = t.value; renderCal(); }
     else if (t.hasAttribute("data-hitos")) { S.hitos = t.checked; renderCal(); }
   }
   async function navegar(v) {
@@ -615,7 +757,7 @@
     } catch (e) { errorRed(e); renderCal(); }
     const refrescar = async () => {
       if (S.edit || document.hidden || $("#modal").innerHTML) return;
-      try { await cargarMeses(); renderCal(); } catch (e) { /* se reintenta en el siguiente ciclo */ }
+      try { await cargarSegunTab(); renderCal(); } catch (e) { /* se reintenta en el siguiente ciclo */ }
     };
     setInterval(refrescar, 25000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });

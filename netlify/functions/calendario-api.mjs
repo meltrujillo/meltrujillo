@@ -68,8 +68,8 @@ async function getConfig(store, crear = false) {
   let cfg = await store.get("config", { type: "json", consistency: "strong" });
   if (!cfg && crear) {
     cfg = { editToken: rand(24), creado: Date.now(), cambiado: Date.now() };
-    const r = await store.setJSON("config", cfg, { onlyIfNew: true });
-    if (!r.modified) cfg = await store.get("config", { type: "json", consistency: "strong" });
+    const r = await store.set("config", JSON.stringify(cfg), { onlyIfNew: true });
+    if (r && r.modified === false) cfg = await store.get("config", { type: "json", consistency: "strong" });
   }
   return cfg;
 }
@@ -153,8 +153,9 @@ async function mutarMes(store, mes, fn) {
     const res = await fn(doc);
     if (res && res.abortar) return res.valor;
     const opts = cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true };
-    const w = await store.setJSON(key, { piezas: doc.piezas, cambiado: Date.now() }, opts);
-    if (w.modified) return res ? res.valor : null;
+    // set() devuelve { modified } cuando la escritura es condicional; modified:false significa que otra persona guardó antes.
+    const w = await store.set(key, JSON.stringify({ piezas: doc.piezas, cambiado: Date.now() }), opts);
+    if (!w || w.modified !== false) return res ? res.valor : null;
   }
   throw new Error("conflicto");
 }

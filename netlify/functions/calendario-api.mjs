@@ -1,5 +1,5 @@
 import { getStore } from "@netlify/blobs";
-import SEED from "./calendario-seed.mjs";
+import SEED from "../calendario-datos/seed.mjs";
 
 // Calendario de contenido de Mel Trujillo Weddings.
 // Proyecto aparte de los cronogramas 1:1: tiene su propia función, su propio almacén (Netlify Blobs "calendario") y su propia clave.

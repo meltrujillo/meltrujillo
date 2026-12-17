@@ -247,3 +247,31 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,6vw,48px);lin
 .tchecks{display:flex;gap:14px;flex:1 0 100%;justify-content:flex-end;flex-wrap:wrap}
 .tcheck{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer}
 .tcheck input{width:20px;height:20px;accent-color:var(--wine)}
+
+/* ------- propuesta mensual y plan del año ------- */
+.plancard{margin-top:12px;padding:0}
+.plancard summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:14px 18px;position:relative}
+.plancard summary::-webkit-details-marker{display:none}
+.plancard summary::after{content:"＋";position:absolute;right:18px;top:14px;color:var(--wine);font-size:18px}
+.plancard[open] summary::after{content:"－"}
+.plancard>:not(summary){margin-left:18px;margin-right:18px}
+.plancard>.plmeta{padding-bottom:16px}
+.plkick{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--wine)}
+.pltema{font-family:var(--display);font-size:22px;line-height:1.2;padding-right:28px}
+.plhint{font-size:13px;color:var(--muted)}
+.pltema2{font-family:var(--display);font-size:18px;color:var(--wine);margin-top:2px}
+.plmomento{font-size:14px;color:var(--muted);margin:2px 0 10px}
+.plnodos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.plnodo{font-size:12.5px;padding:4px 12px;border-radius:999px;background:var(--wine-soft);color:var(--wine);border:1px solid #f1c9c6}
+.plpil{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.plpil li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
+.pldot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid;margin-top:5px}
+.plprod{font-size:13.5px;background:#faf6f3;border-radius:12px;padding:10px 14px;margin:12px 0 0}
+.plmeta{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.plmes{padding:16px 18px}
+.plmes.actual{border:2px solid var(--wine)}
+.plmes h3{font-family:var(--display);font-weight:400;font-size:22px;margin:0;text-transform:capitalize}
+.plmes .esta{font-family:var(--body);font-size:11px;font-weight:700;color:#fff;background:var(--wine);border-radius:999px;padding:2px 9px;vertical-align:middle;margin-left:6px;text-transform:none}
+.plpie{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.plpie .plmeta{margin:0;flex:1 1 220px}
+.plancard[open] .plhint{display:none}

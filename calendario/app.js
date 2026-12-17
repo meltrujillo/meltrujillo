@@ -180,12 +180,13 @@
 
   /* ============ calendario ============ */
   function renderCal() {
+    if (S.tab === "plan") return ($("#cal").innerHTML = planHtml());
     if (S.tab === "resumen") return ($("#cal").innerHTML = resumenHtml());
     if (S.tab === "seguimiento") return ($("#cal").innerHTML = seguimientoHtml());
     renderCalendario();
   }
   function renderTabs() {
-    const t = [["cal", "Calendario"], ["resumen", "Resumen semanal"], ["seguimiento", "Seguimiento"]];
+    const t = [["cal", "Calendario"], ["plan", "Plan del año"], ["resumen", "Resumen semanal"], ["seguimiento", "Seguimiento"]];
     $("#tabs").innerHTML = '<div class="tabbar">' + t.map((x) => '<button class="tabbtn' + (S.tab === x[0] ? " active" : "") + '" data-tab="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
     $("#tools").hidden = S.tab !== "cal";
   }
@@ -194,7 +195,7 @@
     renderTabs();
     renderCal();
     try { await cargarSegunTab(); renderCal(); } catch (e) { errorRed(e); }
-    if (tab !== "cal") { const w = document.querySelector(".wk.actual"); if (w) w.scrollIntoView({ block: "start" }); }
+    if (tab !== "cal") { const w = document.querySelector(".wk.actual, .plmes.actual"); if (w) w.scrollIntoView({ block: "start" }); }
   }
 
   function renderCalendario() {
@@ -220,6 +221,8 @@
 
     let h = '<div class="navbar"><button class="navbtn" data-nav="-1" aria-label="Mes anterior">‹</button><div class="mid"><h2>' + esc(nombreMes(mes)) +
       '</h2><button class="btn small hoybtn" data-nav="hoy">Ir a hoy</button></div><button class="navbtn" data-nav="1" aria-label="Mes siguiente">›</button></div>';
+
+    h += propuestaMesHtml(mes);
 
     h += '<div class="summary"><span class="pill listas"><b>' + listas + "</b> de <b>" + total + "</b> listas</span>" +
       '<span class="pill"><b>' + nPub + "</b> publicadas</span><span class=\"pill\"><b>" + nLista + "</b> listas sin publicar</span>" +
@@ -358,6 +361,52 @@
     return h + "</div>";
   }
 
+  /* ============ propuesta mensual y plan del año ============ */
+  const planDe = (mes) => ((window.PLAN_CAL && window.PLAN_CAL.meses) || []).find((m) => m.mes === mes) || null;
+  const PLAN_ORDEN = ["problema", "mentalidad", "producto", "solucion"];
+  function ritmoMes(mes) {
+    const sem = Math.round((diasEnMes(mes) / 7) * 10) / 10;
+    const piezas = Math.round(sem * 8);
+    return "Ritmo base: 8 piezas por semana, unas " + piezas + " en el mes.";
+  }
+  function planCuerpo(pl) {
+    let h = '<p class="plmomento">' + esc(pl.momento) + "</p>";
+    h += '<div class="plnodos">' + pl.nodos.map((n) => '<span class="plnodo">' + esc(n) + "</span>").join("") + "</div>";
+    h += '<ul class="plpil">';
+    PLAN_ORDEN.forEach((k) => {
+      h += '<li><i class="pldot" style="background:' + PILARES[k].bg + ";border-color:" + PILARES[k].ink + '"></i><span><b style="color:' + PILARES[k].ink + '">' + esc(PILARES[k].n) + " · " + PILARES[k].meta + "%</b> " + esc(pl.pilares[k]) + "</span></li>";
+    });
+    h += "</ul>";
+    if (pl.produccion) h += '<p class="plprod"><b>Para tener en cuenta.</b> ' + esc(pl.produccion) + "</p>";
+    return h;
+  }
+  function propuestaMesHtml(mes) {
+    const pl = planDe(mes);
+    if (!pl) return "";
+    return '<details class="card plancard"><summary><span class="plkick">Propuesta del mes</span><span class="pltema">' + esc(pl.tema) + '</span><span class="plhint">' + esc(pl.nodos.join(" · ")) + "</span></summary>" + planCuerpo(pl) + '<p class="plmeta">' + esc(ritmoMes(mes)) + "</p></details>";
+  }
+  function planHtml() {
+    const P = window.PLAN_CAL;
+    if (!P || !P.meses) return '<p class="hint" style="text-align:center">Todavía no hay propuesta cargada.</p>';
+    const ahora = mesDe(hoy());
+    let h = '<p class="hint" style="text-align:center">' + esc(P.nota) + '</p><div class="wklist">';
+    P.meses.forEach((pl) => {
+      const cargadas = (S.meses[pl.mes] || []).filter(pasa).length;
+      const actual = pl.mes === ahora;
+      h += '<div class="card plmes' + (actual ? " actual" : "") + '"><h3>' + esc(nombreMes(pl.mes)) + (actual ? ' <span class="esta">este mes</span>' : "") + '</h3><div class="pltema2">' + esc(pl.tema) + "</div>" +
+        planCuerpo(pl) + '<div class="plpie"><span class="plmeta">' + esc(ritmoMes(pl.mes)) + " " + (cargadas ? cargadas + " piezas cargadas." : "Todavía sin piezas cargadas.") + '</span><button class="btn small" data-irmes="' + pl.mes + '">Ver en el calendario</button></div></div>';
+    });
+    return h + "</div>";
+  }
+  async function irMes(mes) {
+    S.mes = mes;
+    S.tab = "cal";
+    renderTabs();
+    renderCal();
+    window.scrollTo({ top: 0 });
+    try { await cargarMeses(); renderCal(); } catch (e) { errorRed(e); }
+  }
+
   function resumenHtml() {
     const sem = semanas();
     const h0 = lunesDe(hoy());
@@ -416,6 +465,8 @@
     if (t.closest(".overlay")) return; // las ventanas tienen sus propios controles
     const tab = t.closest("[data-tab]");
     if (tab) return cambiarTab(tab.dataset.tab);
+    const im = t.closest("[data-irmes]");
+    if (im) return irMes(im.dataset.irmes);
     const wc = t.closest("[data-wchip]");
     if (wc) { const k = wc.dataset.wchip; S.expand[k] = S.expand[k] === wc.dataset.key ? null : wc.dataset.key; return renderCal(); }
     const nav = t.closest("[data-nav]");
